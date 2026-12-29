@@ -186,7 +186,7 @@ test('an OpenRouter sign in the visitor denies closes its window and says so in 
   });
   await page.goto('/');
   const { dialog, popup } = await signIn(page, 'OpenRouter', ['OpenRouter']);
-  await popup.waitForEvent('close');
+  await expect.poll(() => popup.isClosed(), { message: 'the sign in window closes' }).toBe(true);
   await expect(dialog.getByRole('alert')).toHaveText('You cancelled the sign in to OpenRouter.');
   await expect(dialog.getByRole('button', { name: 'Continue with OpenRouter' })).toBeVisible();
 });
